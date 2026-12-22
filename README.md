@@ -23,6 +23,7 @@ When you're ready, ask the agent to set up the workspace. These paths go in the 
 | Path | What it does |
 | --- | --- |
 | [CLAUDE.md](CLAUDE.md) | Defines the coding, review, verification, and Git workflow. Claude Code loads it in every session. |
+| [.claude/settings.json](.claude/settings.json) | Blocks reading private `.env` files, asks before `git push`, and turns off AI attribution in commits and PRs. |
 | [.mcp.json](.mcp.json) | Configures the project's MCP servers: Context7 for documentation and an optional read-only Neon entry. |
 | [context/project-overview.md](context/project-overview.md) | Holds your product decisions. Use the completed overview from your conversation. |
 | [context/coding-standards.md](context/coding-standards.md) | Defines the shared coding standards. |

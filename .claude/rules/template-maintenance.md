@@ -12,7 +12,7 @@ These rules apply only to the `ai-context` repository. Do not copy this file int
 | Facts about one project | `context/` |
 | Setting up a target project | `docs/project-setup.md` |
 
-State a rule in its home only. Other files link to it.
+State a rule in its home only. Other files link to it. `README.md` describes this repository only. It is never copied into a target project and holds no rule that the agent needs there.
 
 ## Changing a rule or a path
 

@@ -68,7 +68,7 @@ Never copy `README.md`, `LICENSE`, `.github/`, `docs/`, `.claude/rules/template-
    }
    ```
 
-7. When the owner asks to refresh an existing setup, compare its rules and skill files with the current template. Apply the requested updates and preserve the project's own rules and specs.
+7. When the owner asks to refresh an existing setup, compare every file in [the copy table](#files-to-copy) with the current template. Apply the requested updates and preserve the project's own rules and specs.
 
 If there is no writable project destination, give the owner the files to copy and any applicable `.gitignore` entries. Provide the completed overview as Markdown if they requested it. Feature specs, product code, tool setup, and Git actions belong to later requests.
 

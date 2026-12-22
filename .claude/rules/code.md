@@ -11,7 +11,7 @@
 - Leave no unused code, imports, or dependencies behind.
 - Write no comments, except to give a reason the code cannot show.
 - Do not change a persisted or external name, such as a storage key, a serialized field, or a registered class name, when renaming code around it.
-- Read the README of a folder before changing it and update it in the same change. If it disagrees with the code, the code is current.
+- Read a folder's README before changing that folder, and update the README when the change makes it outdated. If the README and the code disagree, the code is current.
 
 ## Tests
 

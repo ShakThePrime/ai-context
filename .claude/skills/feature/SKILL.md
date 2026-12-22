@@ -11,7 +11,7 @@ Read `CLAUDE.md` and `context/current-feature.md` from the repository root. Read
 | Action | Purpose |
 | --- | --- |
 | [plan](actions/plan.md) | Turn the agreed project scope into feature specs |
-| [load](actions/load.md) | Select one spec and record it as active |
+| [load](actions/load.md) | Record one spec or small task as active |
 | [start](actions/start.md) | Create or resume the work branch and implement the spec |
 | [test](actions/test.md) | Check the specified behavior |
 | [review](actions/review.md) | Review the changes against the spec and project requirements |

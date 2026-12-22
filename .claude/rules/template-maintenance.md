@@ -8,7 +8,7 @@ These rules apply only to the `ai-context` repository. Do not copy this file int
 | --- | --- |
 | How the agent behaves | `CLAUDE.md` |
 | Code quality | `.claude/rules/`, and `optional-rules/` for stack-specific rules |
-| Workflow steps | `.claude/skills/feature/` |
+| Workflow steps | `.claude/skills/` |
 | Facts about one project | `context/` |
 | Setting up a target project | `docs/project-setup.md` |
 

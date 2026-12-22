@@ -27,7 +27,7 @@ This README describes this repository. It is not copied into your project.
 
 3. After you approve the overview, ask for the workspace:
 
-   > Set up my project's workspace from ai-context, following `docs/project-setup.md`.
+   > Set up my project's workspace from https://github.com/ShakThePrime/ai-context, following `docs/project-setup.md`.
 
 4. Set up the [MCP servers](docs/project-setup.md#mcp-servers). Context7 is used when the agent works with libraries and packages.
 5. Commit the setup files on your project's local `dev` branch, then run `/feature plan`.
@@ -40,9 +40,9 @@ To give the agent a design to follow, put files of any type in `context/design/`
 | --- | --- |
 | `/feature plan` | Writes specs from the approved overview. Commit them on `dev` so they can be loaded |
 | `/feature load m0-01-baseline-check` | Makes that spec the active feature and waits for you |
+| `/feature load <short description>` | Loads a small task without a spec file |
 | `/feature start` | Creates or resumes the work branch and pauses after each goal for your review |
 | `/feature test`, `/feature review` | Runs the relevant checks or reviews the changes against the spec |
-| `/feature load <short description>` | Loads a small task without a spec file |
 | `/feature explain` | Explains the result and how the main changes work |
 | `/feature complete` | Verifies the work, commits related changes in groups, and merges into local `dev` |
 

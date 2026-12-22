@@ -9,4 +9,4 @@
    - Use a short, descriptive kebab-case slug. Use the full filename stem as the spec ID in workflow requests.
    - Fill every section of the template, using `N/A` where one does not apply. Take behaviors and requirements from the overview. When the owner asks to refresh specs after changing design files, update the affected specs in place and preserve their IDs.
    - For an explicitly requested fix spec, use the same template with a short kebab-case ID in `context/fixes/`.
-5. Link each feature spec to its Markdown file from the corresponding roadmap entry. Report the files, recommended order, and open decisions. Planning changes documentation only and leaves the active feature record alone. `load` reads specs from local `dev`, so end by asking the owner whether to commit the new specs there.
+5. Link each feature spec to its Markdown file from the corresponding roadmap entry. Report the files, recommended order, and open decisions. Planning changes documentation only and leaves the active feature record alone. `load` reads specs from local `dev`, so end by asking the owner whether to commit the new specs and the roadmap links there.

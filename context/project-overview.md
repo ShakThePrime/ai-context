@@ -87,7 +87,7 @@ manifest or lockfile for exact installed versions. -->
 
 - Example data flow: {{REQUEST_TO_RESULT}}
 - Architecture boundary to protect: {{BOUNDARY_AND_REASON}}
-- Additional coding standards: {{LINKS_TO_APPLICABLE_GUIDES_OR_NA}}
+- Project rules beyond the shared ones: {{FILES_UNDER_CLAUDE_RULES_OR_NA}}
 
 ## Integrations and operations
 
@@ -105,7 +105,7 @@ README or runbook and use actual package scripts for verification. -->
 ## Quality and review priorities
 
 <!-- Record project-specific behavior and measurable constraints. The shared
-verification approach lives in coding-standards.md. -->
+verification approach lives in CLAUDE.md and .claude/rules/. -->
 
 | Rule or quality area | Required behavior or threshold | How to verify |
 | --- | --- | --- |

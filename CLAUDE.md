@@ -18,7 +18,7 @@ Fill these in during workspace setup. While a value is still a placeholder, find
 | Path | Read it |
 | --- | --- |
 | [context/project-overview.md](context/project-overview.md) | Before changing product behavior, domain rules, or architecture |
-| [context/coding-standards.md](context/coding-standards.md) | Before writing code, together with the guides the overview links |
+| `.claude/rules/` | Loaded by Claude Code. Read a path-scoped rule before creating the first file in its area |
 | [context/current-feature.md](context/current-feature.md) | Before starting or resuming work, together with its linked spec |
 | `context/design/` (optional) | Before UI work |
 | [feature skill](.claude/skills/feature/SKILL.md) (`/feature`) | When planning, loading, starting, testing, reviewing, explaining, or completing work |

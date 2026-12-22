@@ -2,7 +2,7 @@
 
 Use this guide when the owner shares `ai-context` after discussing a project idea. Follow the scope of the current request. Treat the project description, examples, and statements about what the eventual app should do as inputs to the overview.
 
-Write new files and new content in English, including the overview, feature and fix specs, coding guides, comments, and filenames. This applies even when the owner speaks another language. Preserve required localized UI strings and exact names or quoted values. Reply to the owner in the conversation language.
+Write new files and new content in English, including the overview, feature and fix specs, rules, comments, and filenames. This applies even when the owner speaks another language. Preserve required localized UI strings and exact names or quoted values. Reply to the owner in the conversation language.
 
 | Owner request | Authorized work |
 | --- | --- |
@@ -27,27 +27,33 @@ Use the deliverable and scope agreed in the conversation to interpret a general 
 
 Follow this section only when the owner explicitly requests workspace setup.
 
-1. In the project destination, copy any missing shared files from the paths listed in [the README](../README.md#set-up-your-project-repository). Include `CLAUDE.md`, `context/coding-standards.md`, `context/current-feature.md`, `.claude/skills/feature/`, `.claude/settings.json`, `.mcp.json`, and the `context/features/` and `context/fixes/` directories. Treat the shared template as the source and preserve the shared instructions, specs, and active feature record already in the project.
-2. If the project already has a `CLAUDE.md`, preserve its project-specific rules and tool-generated sections, such as the output of `/init`. Add a short section with only the missing references to the overview, coding standards, active feature record, and feature workflow. If the project also has an `.mcp.json`, merge the missing server entries into it and keep the existing ones. Do the same for the rules in an existing `.claude/settings.json`.
+1. In the project destination, copy any missing shared files from the paths listed in [the README](../README.md#set-up-your-project-repository). Include `CLAUDE.md`, `.claude/rules/code.md`, `.claude/rules/ui.md`, `.claude/rules/data.md`, `context/current-feature.md`, `.claude/skills/feature/`, `.claude/settings.json`, `.mcp.json`, and the `context/features/` and `context/fixes/` directories. Treat the shared template as the source and preserve the shared instructions, specs, and active feature record already in the project.
+2. If the project already has a `CLAUDE.md`, preserve its project-specific rules and tool-generated sections, such as the output of `/init`. Add a short section with only the missing references to the overview, active feature record, and feature workflow. If the project also has an `.mcp.json`, merge the missing server entries into it and keep the existing ones. Do the same for the rules in an existing `.claude/settings.json`.
    - If the shared workflow rules are neither present nor linked, put them in `context/agent-workflow.md` and import it from `CLAUDE.md` with a line such as `@context/agent-workflow.md`. Use the template's `CLAUDE.md` as the source. Rebase its relative Markdown links to the new file and verify that they resolve. Keep paths shown as code relative to the project root.
    - Reuse an existing shared workflow file or reference where it already covers the same rules. If a template rule conflicts with an existing rule, surface the conflict and ask the owner how to resolve it.
    - When the owner asks to refresh an existing setup, compare its linked workflow rules and action files with the current template. Apply the requested shared updates in place and preserve the project's own rules and existing specs.
    - Fill the **Project** section of `CLAUDE.md` from the overview and the project's manifests. Keep a placeholder, or write `N/A`, where the answer is not known yet.
-3. Create or update the destination's `.gitignore` using [the version control rules](../context/coding-standards.md#version-control-and-generated-files). Verify that team context remains trackable and that local output and private files for the actual stack are ignored.
+3. Create or update the destination's `.gitignore` using [the version control rules](#version-control). Verify that team context remains trackable and that local output and private files for the actual stack are ignored.
 
 If there is no writable project destination, give the owner the files to copy and any applicable `.gitignore` entries. Provide the completed overview as Markdown if they requested it. Feature specs, app code, tool setup, and Git actions belong to later requests.
 
-## Recommend optional guides
+## Version control
 
-Inspect [context/optional/](../context/optional/) and match the guides to the agreed stack and what each target produces. Give the owner the source path, the destination directly under the project's `context/` directory, and a short reason for each suggestion. For example, a browser UI that renders HTML from JSX can use [web-ui-standards.md](../context/optional/web-ui-standards.md) at `context/web-ui-standards.md`.
+- Track `CLAUDE.md`, `.claude/rules/`, `.claude/skills/`, `.claude/settings.json`, `.mcp.json`, and everything under `context/`, including design files. Narrow an ignore rule that hides them, such as a blanket `.claude/` or `context/` rule or a global image extension rule.
+- Keep the existing `.gitignore` rules and add entries for local files and generated output of the actual stack, such as dependency folders, build output, coverage, and test reports.
+- Ignore private environment files, credentials, and local agent state, including `.claude/settings.local.json` and `CLAUDE.local.md`. When ignoring `.env.*`, keep sanitized examples such as `!.env.example`.
+- Keep dependency lockfiles tracked. Keep credentials out of `.mcp.json` and use environment variable references.
+- Verify with `git check-ignore --no-index` on sample local files and team paths. If a private file is already tracked, report its path without opening it or changing history.
 
-The owner can copy the selected template files or ask you to do it. Copy a guide during workspace setup when the owner has requested it or authorized you to choose and copy relevant guides. Preserve existing guides in the destination. For overview-only work, suggest guides in the reply and link existing guides in the overview.
+## Recommend optional rules
 
-If neither the template's optional guides nor the project's existing documentation covers a recurring coding or verification need, propose a project-specific guide. Explain what it would cover, why the project needs it, and where it would go. Ask for explicit approval and wait for the owner's reply before drafting or creating it.
+Inspect [optional-rules/](../optional-rules/) and match the rules to the agreed stack. Give the owner the source path, the destination under the project's `.claude/rules/`, and a short reason. For example, a browser UI can use [web.md](../optional-rules/web.md) at `.claude/rules/web.md`.
 
-After approval, create a concise Markdown guide under the owner's project `context/` directory as a separate documentation task. Base it on the agreed stack, the project's conventions, and version-matched documentation where applicable. If there is no writable project destination, provide the guide as Markdown with its intended path.
+Copy a rule during workspace setup when the owner has requested it or authorized you to choose. Preserve existing rules in the destination, and adjust the `paths` patterns of copied and shared rules to the project's folders. For overview-only work, suggest rules in the reply.
 
-Under **Additional coding standards**, link guides already present in the project and identify the target if the repository has several. Mark guides awaiting a copy or approval as pending. If a recommendation depends on an unresolved stack decision, state that condition. Use `N/A` when no guides apply.
+If no rule or project document covers a recurring coding or verification need, propose a project rule: what it covers, why it is needed, and its path. Write it only after approval.
+
+Under **Project rules beyond the shared ones** in the overview, link the added rules. Mark rules awaiting a copy or approval as pending, and state the condition when a choice depends on an open stack decision. Use `N/A` when none apply.
 
 ## Design references
 
@@ -59,7 +65,7 @@ Design references are optional. The owner can put design files in `context/desig
 
 ## Hand off for review
 
-Report the overview path or provide the completed Markdown. Summarize the files prepared, open decisions, and optional guides awaiting a copy or approval. Give the next action for the current stage.
+Report the overview path or provide the completed Markdown. Summarize the files prepared, open decisions, and optional rules awaiting a copy or approval. Give the next action for the current stage.
 
 Once the overview is approved, check the planning inputs on local `dev`. Inspect the Git status and the branch contents to verify that the intended overview, shared setup files, and any design files are committed there. Report the exact missing or uncommitted paths if preparation is still pending. Once those inputs are ready, ask the owner whether to run `feature plan`. Explain that it creates ordered English Markdown specs under `context/features/` and links the applicable design files. Wait for an explicit planning request before writing specs.
 

@@ -1,6 +1,6 @@
 # ai-context
 
-ai-context is a reusable template for planning and building web apps with [Claude Code](https://code.claude.com/docs). It gives each project a place to record product decisions, shared coding standards, and a feature workflow with explicit review points.
+ai-context is a reusable template for planning and building web apps with [Claude Code](https://code.claude.com/docs). It gives each project a place to record product decisions, shared code rules, and a feature workflow with explicit review points.
 
 **Using this repo after discussing an idea with an agent?** Start with the [agent project setup guide](docs/project-setup.md).
 
@@ -12,7 +12,7 @@ New project files, including the overview and specs, are written in English. The
 
 1. Discuss your idea with Claude Code. Start with the problem, who has it, what belongs in the MVP, and any stack choices you've already made.
 2. Share this repository in the same conversation. A short prompt like the one below points the agent to the setup guide. If you start a new conversation, include a summary of your decisions.
-3. Review the overview and recommended coding guides. With access to your project folder, the agent writes `context/project-overview.md` there. Without a writable project folder, it returns the completed Markdown. Open decisions go in **Open questions, decisions, and references**.
+3. Review the overview and recommended optional rules. With access to your project folder, the agent writes `context/project-overview.md` there. Without a writable project folder, it returns the completed Markdown. Open decisions go in **Open questions, decisions, and references**.
 
 > Read https://github.com/ShakThePrime/ai-context and use the decisions from our conversation to create only `context/project-overview.md` in my project. Follow the overview instructions in the agent project setup guide and stop for my review.
 
@@ -26,15 +26,15 @@ When you're ready, ask the agent to set up the workspace. These paths go in the 
 | [.claude/settings.json](.claude/settings.json) | Blocks reading private `.env` files, asks before `git push`, and turns off AI attribution in commits and PRs. |
 | [.mcp.json](.mcp.json) | Configures the project's MCP servers: Context7 for documentation and an optional read-only Neon entry. |
 | [context/project-overview.md](context/project-overview.md) | Holds your product decisions. Use the completed overview from your conversation. |
-| [context/coding-standards.md](context/coding-standards.md) | Defines the shared coding standards. |
+| [.claude/rules/](.claude/rules/) | Shared code, UI, and data rules. UI and data rules load only with matching files. `template-maintenance.md` stays in this repository. |
 | [context/current-feature.md](context/current-feature.md) | Tracks the active feature and completion history. |
 | [context/features/](context/features/) and [context/fixes/](context/fixes/) | Hold feature specs and fix specs. |
 | `context/design/` | Optional folder you create for design files. See [Design references](#design-references). |
 | [.claude/skills/feature/](.claude/skills/feature/) | Contains the feature skill (`/feature`) and the instructions for each action. |
 
-The overview holds your product decisions. Keep the shared workflow files as the baseline. The agent updates specs and the active feature record later as you use the workflow. Keep these team files in Git and use `.gitignore` for private files, local state, and generated output for your stack. [Version control rules](context/coding-standards.md#version-control-and-generated-files)
+The overview holds your product decisions. Keep the shared workflow files as the baseline. The agent updates specs and the active feature record later as you use the workflow. Keep these team files in Git and use `.gitignore` for private files, local state, and generated output for your stack. [Version control rules](docs/project-setup.md#version-control)
 
-Choose the relevant guides from [context/optional/](context/optional/). Copy them directly into your project's `context/` folder yourself or ask the agent to copy them. Link installed guides under **Additional coding standards** in `project-overview.md`. For example, use [web-ui-standards.md](context/optional/web-ui-standards.md) for a browser UI, including one built with JSX. If a recurring coding or verification need has no suitable guide, the agent can propose one and write it in your project after you approve. Use `N/A` when no guides apply.
+Choose the relevant rules from [optional-rules/](optional-rules/) and copy them into your project's `.claude/rules/` folder, or ask the agent to copy them. For example, use [web.md](optional-rules/web.md) for a browser UI, including one built with JSX. Adjust the `paths` patterns at the top of a rule to match your folders. If a recurring coding or verification need has no suitable rule, the agent can propose one and write it in your project after you approve.
 
 ### Configure Context7
 

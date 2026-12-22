@@ -5,7 +5,7 @@ description: Use for web app feature or fix workflow requests to plan, load, sta
 
 # Feature workflow
 
-Read `CLAUDE.md`, `context/coding-standards.md`, and `context/current-feature.md` from the repository root. Read the active or requested spec where applicable. Follow the action requested by the owner.
+Read `CLAUDE.md` and `context/current-feature.md` from the repository root. Read the active or requested spec where applicable. Follow the action requested by the owner.
 
 | Action | Purpose |
 | --- | --- |

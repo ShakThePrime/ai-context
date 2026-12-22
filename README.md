@@ -14,7 +14,7 @@ This README describes this repository. It is not copied into your project.
 | [.claude/settings.json](.claude/settings.json) | Blocks reading private `.env` files, asks before `git push`, and turns off AI attribution | Yes |
 | [.mcp.json](.mcp.json) | MCP servers: Context7 for documentation and an optional read-only Neon entry | Yes |
 | [context/](context/) | Project overview template, active feature record, and folders for specs and fixes | Yes |
-| [optional-rules/](optional-rules/) | Rules for particular stacks, such as [web.md](optional-rules/web.md) | Only the ones you choose, into `.claude/rules/` |
+| [optional-rules/](optional-rules/) | Rules for particular stacks, such as [web.md](optional-rules/web.md) and [i18n-rtl.md](optional-rules/i18n-rtl.md) | Only the ones you choose, into `.claude/rules/` |
 | [docs/project-setup.md](docs/project-setup.md) | Instructions the agent follows to set up your project | No |
 
 ## Quick start

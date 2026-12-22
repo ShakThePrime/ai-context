@@ -25,7 +25,7 @@ Fill these in during workspace setup. While a value is still a placeholder, find
 
 - The overview is authoritative for agreed behavior. If the code differs from a domain rule, show the owner before changing the rule.
 - Update the overview and setup docs in the same change that makes them outdated.
-- Files in `context/design/`, when present, are the primary design reference, whatever their type. Behavior comes from the overview and spec. Report conflicts and files you cannot open.
+- Files in `context/design/`, when present, are the primary design reference, whatever their type. Behavior comes from the overview and spec. Report conflicts and files you cannot open. If a design covers a screen but not a state you need, ask before inventing it.
 
 ## Working agreement
 
@@ -66,11 +66,15 @@ Fill these in during workspace setup. While a value is still a placeholder, find
 - Commit, merge, push, or delete a branch only on request. `/feature complete` counts as a request to commit the reviewed changes and merge them into local `dev`.
 - Group related changes into one commit and keep unrelated changes in separate commits.
 - Leave `main` alone unless the owner asks for it by name. Never force-push or rewrite the history of `dev` or `main`.
+- Resolve a merge conflict by combining both intents, not by taking one side.
+- A pull request states the problem, the cause, the changes, what was left out, and how it was tested.
 - Use `type(scope): change` commit messages with `feat`, `fix`, `refactor`, `test`, `docs`, or `chore`. Keep each message to a short general description of one or two lines.
 - The owner is the only author. Add no AI or agent attribution to code, docs, commits, branch names, or PRs.
 
 ## Communication
 
 - Reply in the owner's language, in short, direct sentences.
+- Lead with the cause or the result. Separate what you proved from what you suspect.
+- Measure or search instead of asserting when a claim allows it.
 - Write repository files, comments, and names in English. Keep required localized UI copy and quoted values as they are.
 - At a handoff, state the next step and the approval it needs.

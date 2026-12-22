@@ -14,7 +14,7 @@ New project files, including the overview and specs, are written in English. The
 2. Share this repository in the same conversation. A short prompt like the one below points the agent to the setup guide. If you start a new conversation, include a summary of your decisions.
 3. Review the overview and recommended coding guides. With access to your project folder, the agent writes `context/project-overview.md` there. Without a writable project folder, it returns the completed Markdown. Open decisions go in **Open questions, decisions, and references**.
 
-> Read https://github.com/ThePrimeShak/ai-context and use the decisions from our conversation to create only `context/project-overview.md` in my project. Follow the overview instructions in the agent project setup guide and stop for my review.
+> Read https://github.com/ShakThePrime/ai-context and use the decisions from our conversation to create only `context/project-overview.md` in my project. Follow the overview instructions in the agent project setup guide and stop for my review.
 
 ## Set up your project repository
 

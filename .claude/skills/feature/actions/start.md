@@ -1,0 +1,8 @@
+# Start implementation
+
+1. Read the loaded spec and relevant overview sections. Resolve blockers that affect the next change. If the recorded work branch is already checked out, inspect the current changes and resume the agreed work.
+2. For new work, verify the checkout is on `dev` with the unstaged active record as its only pending change. Create and switch to `feature/<id>` or `fix/<id>`. If the branch exists, inspect it before deciding whether it belongs to this spec. Preserve its commits and pending edits.
+3. Record the branch in `context/current-feature.md` and set the status to `In Progress`. Read the existing code and tests. For a UI change, inspect the design files that the spec or overview links, or all of `context/design/` when nothing is linked. For a fix, reproduce or trace the issue and record the cause.
+4. Show the ordered goal checklist before the first implementation edit. If resuming, read `Goals`, `Notes`, and the existing diff. Resolve any pending decision and confirm the owner's review of the previous goal before starting the next one. Clear the pending review note once the owner confirms. Implement one goal at a time.
+5. Run the checks relevant to the current goal, review your diff for security, performance, edge cases, and fit with the surrounding patterns, and record the result. Check off the goal only when the evidence supports it. Record the goal awaiting owner review in `Notes`. Summarize the change and wait for the owner's review before moving on.
+6. After the last goal is reviewed, record in the spec what was built differently from its plan, then report the verification results and remaining checks. Wait for the owner's `complete` request before merging.

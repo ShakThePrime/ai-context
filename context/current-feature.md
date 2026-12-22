@@ -7,7 +7,7 @@
 Not Started
 
 ## Spec
-<!-- Leave blank when idle or add a relative link to the loaded spec. -->
+<!-- Leave blank when idle or for work loaded from a description. Otherwise add a relative link to the loaded spec. -->
 
 ## Branch
 <!-- Leave blank until start, then record the feature/<id> or fix/<id> work branch. -->

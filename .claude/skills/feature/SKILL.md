@@ -1,16 +1,17 @@
 ---
 name: feature
-description: Use for web app feature or fix workflow requests to plan, load, start or resume, test, review, explain, or complete work recorded in context/current-feature.md.
+description: Use for feature or fix workflow requests to plan, load, start or resume, test, review, explain, or complete work recorded in context/current-feature.md.
+argument-hint: plan|load|start|test|review|explain|complete [spec-id or description]
 ---
 
 # Feature workflow
 
-Read `AGENTS.md`, `context/coding-standards.md`, and `context/current-feature.md` from the repository root. Read the active or requested spec where applicable. Follow the action requested by the owner.
+Read `CLAUDE.md` and `context/current-feature.md` from the repository root. Read the active or requested spec where applicable. Follow the action requested by the owner.
 
 | Action | Purpose |
 | --- | --- |
 | [plan](actions/plan.md) | Turn the agreed project scope into feature specs |
-| [load](actions/load.md) | Select one spec and record it as active |
+| [load](actions/load.md) | Record one spec or small task as active |
 | [start](actions/start.md) | Create or resume the work branch and implement the spec |
 | [test](actions/test.md) | Check the specified behavior |
 | [review](actions/review.md) | Review the changes against the spec and project requirements |
@@ -30,3 +31,7 @@ Keep the section headings and their comments in `context/current-feature.md`. Us
 | Implementing | In Progress | Link to the spec | Work branch |
 
 Completion returns the record to idle and appends one entry to `History`.
+
+## Work without a spec file
+
+A small task can be loaded from a short description. Its goals and notes in the active record stand in for the spec, its short kebab-case name stands in for the spec ID, and `Spec` stays empty.

@@ -5,7 +5,7 @@
 <!-- Write the overview in English, even when the discussion uses another
 language. Preserve required localized UI copy as examples. Use N/A for
 inapplicable sections. Record open decisions and link to authoritative
-code or documentation. The shared workflow lives in AGENTS.md. -->
+code or documentation. The shared workflow lives in CLAUDE.md. -->
 
 ## Problem, audience, and success
 
@@ -46,9 +46,9 @@ Consider the applicable empty, loading, failure, and recovery states. -->
 
 - Main pages or routes: {{ROUTES_AND_PURPOSES}}
 - Design direction and responsive priorities: {{PLATFORMS_LAYOUTS_LANGUAGES_AND_ACCESSIBILITY}}
-- Visual references: {{SCREENSHOT_LINKS_UNDER_SCREENSHOTS_AND_WHAT_TO_BORROW_OR_PENDING_OR_NA}}
+- Design references: {{LINKS_TO_FILES_UNDER_DESIGN_AND_WHAT_EACH_DEFINES_OR_NA}}
 
-Use screenshots for visual direction and adapt them to the product. Link each selected file from [screenshots/](screenshots/) and name the screen, state, or layout detail it illustrates. Use `Pending` while references are still being chosen, including when the visual direction is decided. If the project has no browser UI, use `N/A` and state why. For browser UI, use `N/A` only when the owner explicitly asks to proceed without screenshots. Record what they approved and the scope it covers. Keep product behavior in the overview and specs.
+Files in `context/design/`, when that folder exists, are the primary design reference. They can be of any type and come from any tool. Link each file and name the screen, state, or design detail it defines. Use `N/A` when there are no design files or no UI. Keep product behavior in the overview and specs.
 
 ## Domain rules
 

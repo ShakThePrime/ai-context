@@ -12,14 +12,14 @@ These rules apply across projects. Use [the project overview](project-overview.m
 
 ## Version control and generated files
 
-- Track `AGENTS.md`, the shared feature instructions in `skills/feature/`, and team context under `context/`. This includes the overview, coding guides, active feature record, specs, and screenshots selected as design references. Narrow conflicting ignore rules or add a targeted exception when an existing rule hides these files, such as a blanket `context/` rule or a global image extension rule.
-- Keep the existing `.gitignore` rules and add entries for local files and generated output used by the actual stack. Common examples include `node_modules/`, `.next/`, `dist/`, `__pycache__/`, `.venv/`, `coverage/`, and browser test output such as `playwright-report/` or `test-results/`. Keep temporary captures and tool logs out of `context/screenshots/`.
-- Ignore private environment files, credentials, and machine-local editor or agent state. If you use `.env` and `.env.*` rules, add exceptions for sanitized examples such as `!.env.example`. Keep dependency lockfiles and intentionally shared tooling configuration tracked. When `.codex/` or `.agents/` contains both shared files and local state, ignore the local files or subdirectories specifically. A project-approved `.codex/config.toml` or `.agents/skills/` can be shared when it contains no secrets.
+- Track `CLAUDE.md`, the shared feature skill in `.claude/skills/feature/`, and team context under `context/`. This includes the overview, coding guides, active feature record, specs, and design files in `context/design/`. Narrow conflicting ignore rules or add a targeted exception when an existing rule hides these files, such as a blanket `.claude/` or `context/` rule or a global image extension rule.
+- Keep the existing `.gitignore` rules and add entries for local files and generated output used by the actual stack. Common examples include `node_modules/`, `.next/`, `dist/`, `__pycache__/`, `.venv/`, `coverage/`, and browser test output such as `playwright-report/` or `test-results/`. Keep temporary captures and tool logs out of `context/design/`.
+- Ignore private environment files, credentials, and machine-local editor or agent state. If you use `.env` and `.env.*` rules, add exceptions for sanitized examples such as `!.env.example`. Keep dependency lockfiles and intentionally shared tooling configuration tracked. Track the project-approved `.mcp.json`, `.claude/settings.json`, and `.claude/skills/` when they contain no secrets. Ignore Claude Code's local files specifically: `.claude/settings.local.json` and `CLAUDE.local.md`. Keep credentials for MCP servers out of `.mcp.json` and use environment variable references instead.
 - Use `git check-ignore --no-index` on representative local artifacts and team paths to verify the rules. If a private file is already tracked, report the path without opening it or changing Git history.
 
 ## UI
 
-- Follow the existing design system and tokens. Consult [the screenshot references](screenshots/) for relevant ideas about visual hierarchy, composition, and density. Adapt those ideas to the product. Use the spec for interactions.
+- Follow the existing design system and tokens. When `context/design/` has files, use them as the primary design reference. Use the spec for interactions.
 - Use controls suited to the target platform. Provide accessible names and support the expected input methods with visible focus where applicable. Keep content usable at the supported screen sizes and text directions.
 - Cover relevant loading, empty, success, and failure states. Make errors actionable and keep user input when a failed action can be retried.
 - For UI changes, run the app and verify the affected flow when the environment permits. Check representative screen sizes and applicable states from the spec. Verify the input and focus behavior of changed controls.
@@ -32,7 +32,7 @@ These rules apply across projects. Use [the project overview](project-overview.m
 
 ## Verification
 
-- Discover commands in the project README, manifests, and CI. Use the package manager indicated by the repo. Follow the Context7 and version checks in [AGENTS.md](../AGENTS.md) when writing code, including tests and scripts, or installing packages.
+- Discover commands in the project README, manifests, and CI. Use the package manager indicated by the repo. Follow the Context7 and version checks in [CLAUDE.md](../CLAUDE.md) when writing code, including tests and scripts, or installing packages.
 - Link tests to the acceptance criteria and [domain rules](project-overview.md#domain-rules). Cover relevant success, boundary, failure, and permission cases. Use test data and configured test environments.
 - Before `complete`, run the checks required by the spec and the project's relevant configured checks, such as lint, type check, test, and build. Execute a check only when the repo defines it or a documented equivalent.
 - Report the commands and actual results. Call out unavailable checks and what remains for manual verification.

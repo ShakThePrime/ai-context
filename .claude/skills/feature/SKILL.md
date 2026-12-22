@@ -1,6 +1,6 @@
 ---
 name: feature
-description: Use for web app feature or fix workflow requests to plan, load, start or resume, test, review, explain, or complete work recorded in context/current-feature.md.
+description: Use for feature or fix workflow requests to plan, load, start or resume, test, review, explain, or complete work recorded in context/current-feature.md.
 ---
 
 # Feature workflow

@@ -11,6 +11,7 @@ This README describes this repository. It is not copied into your project.
 | [CLAUDE.md](CLAUDE.md) | How the agent works: approval, safety, libraries, verification, and Git | Yes |
 | [.claude/rules/](.claude/rules/) | Code, UI, and data rules. UI and data rules load only with matching files | Yes, except `template-maintenance.md` |
 | [.claude/skills/feature/](.claude/skills/feature/) | The `/feature` skill, its actions, and the spec template | Yes |
+| [.claude/skills/cleanup/](.claude/skills/cleanup/) | The `/cleanup` skill for housekeeping checks | Yes |
 | [.claude/settings.json](.claude/settings.json) | Blocks reading private `.env` files, asks before `git push`, and turns off AI attribution | Yes |
 | [.mcp.json](.mcp.json) | MCP servers: Context7 for documentation and an optional read-only Neon entry | Yes |
 | [context/](context/) | Project overview template, active feature record, and folders for specs and fixes | Yes |

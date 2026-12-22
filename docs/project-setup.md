@@ -35,7 +35,7 @@ Get the files from a local clone or download of the template and copy them uncha
 | --- | --- |
 | `CLAUDE.md` | |
 | `.claude/rules/code.md`, `ui.md`, `data.md` | Selected [optional rules](#recommend-optional-rules) go in the same folder |
-| `.claude/skills/feature/` | The whole folder |
+| `.claude/skills/feature/`, `.claude/skills/cleanup/` | The whole folders |
 | `.claude/settings.json` | |
 | `.mcp.json` | |
 | `context/project-overview.md` | The overview written for this project, not the blank template |
@@ -53,7 +53,22 @@ Never copy `README.md`, `LICENSE`, `.github/`, `docs/`, `.claude/rules/template-
 3. If the project already has an `.mcp.json` or `.claude/settings.json`, add the missing entries and keep the existing ones. Remove the `neon` server if the project does not use Neon.
 4. Fill the **Project** section of `CLAUDE.md` from the overview and the project's manifests. Keep a placeholder, or write `N/A`, where the answer is not known yet.
 5. Create or update the destination's `.gitignore` using [the version control rules](#version-control). Verify that team context remains trackable and that local output and private files for the actual stack are ignored.
-6. When the owner asks to refresh an existing setup, compare its rules and skill files with the current template. Apply the requested updates and preserve the project's own rules and specs.
+6. If the project has a formatter, offer to run it after every edit with a hook in `.claude/settings.json`. Replace the command with the project's own, and add it only when the owner agrees:
+
+   ```json
+   "hooks": {
+     "PostToolUse": [
+       {
+         "matcher": "Edit|Write",
+         "hooks": [
+           { "type": "command", "command": "cd \"$CLAUDE_PROJECT_DIR\" && npm run format --silent" }
+         ]
+       }
+     ]
+   }
+   ```
+
+7. When the owner asks to refresh an existing setup, compare its rules and skill files with the current template. Apply the requested updates and preserve the project's own rules and specs.
 
 If there is no writable project destination, give the owner the files to copy and any applicable `.gitignore` entries. Provide the completed overview as Markdown if they requested it. Feature specs, product code, tool setup, and Git actions belong to later requests.
 

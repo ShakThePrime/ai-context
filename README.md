@@ -41,6 +41,7 @@ To give the agent a design to follow, put files of any type in `context/design/`
 | `/feature load m0-01-baseline-check` | Makes that spec the active feature and waits for you |
 | `/feature start` | Creates or resumes the work branch and pauses after each goal for your review |
 | `/feature test`, `/feature review` | Runs the relevant checks or reviews the changes against the spec |
+| `/feature load <short description>` | Loads a small task without a spec file |
 | `/feature explain` | Explains the result and how the main changes work |
 | `/feature complete` | Verifies the work, commits related changes in groups, and merges into local `dev` |
 

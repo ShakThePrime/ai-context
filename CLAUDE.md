@@ -36,6 +36,7 @@ Fill these in during workspace setup. While a value is still a placeholder, find
 - Preserve uncommitted changes and commits you did not make.
 - Ask before expanding scope, adding a dependency, changing architecture, doing a large refactor, or creating a top-level directory.
 - For a bug, find the cause before fixing it.
+- A small task needs no spec file. `/feature load` also accepts a short description.
 - After two or three materially different attempts at the same blocker, stop and report what you tried, the likely cause, and what you need.
 - Describe in plain language what each tool call that needs approval does and why.
 

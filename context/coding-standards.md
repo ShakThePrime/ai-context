@@ -22,7 +22,7 @@ These rules apply across projects. Use [the project overview](project-overview.m
 - Follow the existing design system and tokens. When `context/design/` has files, use them as the primary design reference. Use the spec for interactions.
 - Use controls suited to the target platform. Provide accessible names and support the expected input methods with visible focus where applicable. Keep content usable at the supported screen sizes and text directions.
 - Cover relevant loading, empty, success, and failure states. Make errors actionable and keep user input when a failed action can be retried.
-- For UI changes, run the app and verify the affected flow when the environment permits. Check representative screen sizes and applicable states from the spec. Verify the input and focus behavior of changed controls.
+- For UI changes, run the app and verify the affected flow when the environment permits. Check representative screen sizes, themes, date and time zone behavior, and applicable states from the spec. Verify the input and focus behavior of changed controls.
 
 ## Data and server boundaries
 
@@ -32,7 +32,7 @@ These rules apply across projects. Use [the project overview](project-overview.m
 
 ## Verification
 
-- Discover commands in the project README, manifests, and CI. Use the package manager indicated by the repo. Follow the Context7 and version checks in [CLAUDE.md](../CLAUDE.md) when writing code, including tests and scripts, or installing packages.
+- Discover commands in the project README, manifests, and CI. Use the package manager indicated by the repo. Follow the library and package rules in [CLAUDE.md](../CLAUDE.md#libraries-and-packages).
 - Link tests to the acceptance criteria and [domain rules](project-overview.md#domain-rules). Cover relevant success, boundary, failure, and permission cases. Use test data and configured test environments.
 - Before `complete`, run the checks required by the spec and the project's relevant configured checks, such as lint, type check, test, and build. Execute a check only when the repo defines it or a documented equivalent.
 - Report the commands and actual results. Call out unavailable checks and what remains for manual verification.

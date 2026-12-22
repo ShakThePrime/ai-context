@@ -37,7 +37,7 @@ Choose the relevant guides from [context/optional/](context/optional/). Copy the
 
 ### Configure Context7
 
-The coding workflow in [CLAUDE.md](CLAUDE.md) requires Context7 before code changes and package installs. You can prepare the overview and feature specs while configuring it.
+The coding workflow in [CLAUDE.md](CLAUDE.md) uses Context7 before new library APIs and package installs. You can prepare the overview and feature specs while configuring it.
 
 1. Copy [.mcp.json](.mcp.json) to your project root, or merge its server entries into an existing `.mcp.json`. Remove the `neon` entry if the project does not use Neon.
 2. Start `claude` in the project and approve the project servers when asked.
